@@ -9,6 +9,10 @@
  *   START -> 地址+W -> 控制字节 ctrl -> data[0..len-1] -> STOP
  * 其中 ctrl 为 SSD1306/1312 的控制字节：0x00 = 命令流，0x40 = 显存数据。
  * （若平台的 I2C 库自带寄存器地址参数，也可在实现内把 ctrl 作为首字节处理。）
+ *
+ * 按键（可选，仅使用 ui_key 时实现）：ui_port_key_pressed 返回第 idx 个
+ * 按键当前是否处于按下状态（1/0）。电平极性由平台侧归一化——例如上拉
+ * 输入、按键接地的接法，平台实现里对引脚电平取反后返回，库内不感知接法。
  */
 #ifndef UI_PORT_H
 #define UI_PORT_H
@@ -19,7 +23,8 @@
 extern "C" {
 #endif
 
-void ui_port_i2c_write(uint8_t addr7, uint8_t ctrl, const uint8_t *data, uint16_t len);
+void    ui_port_i2c_write(uint8_t addr7, uint8_t ctrl, const uint8_t *data, uint16_t len);
+uint8_t ui_port_key_pressed(uint8_t idx);
 
 #ifdef __cplusplus
 }

@@ -198,8 +198,9 @@ void oled_draw_line(int16_t x0, int16_t y0, int16_t x1, int16_t y1)
 }
 
 /* 圆角区域行式实现（raw 版本不加 y_off；公开版加）：
- * 逐行按 dy 计算左右收边 trim，一次处理整行，避免逐像素测距。 */
-static void area_raw(int16_t X, int16_t Y, uint8_t W, uint8_t H, uint8_t radius, uint8_t reverse)
+ * 逐行按 dy 计算左右收边 trim，一次处理整行，避免逐像素测距。
+ * op: 0=清零 1=反色 2=置一（填充） */
+static void area_raw(int16_t X, int16_t Y, uint8_t W, uint8_t H, uint8_t radius, uint8_t op)
 {
     int16_t x_end = X + W, y_end = Y + H;
     int16_t y_start, y_limit, j;
@@ -227,8 +228,10 @@ static void area_raw(int16_t X, int16_t Y, uint8_t W, uint8_t H, uint8_t radius,
         if (x0 >= x1) continue;
         row = fb[j >> 3];
         mask = (uint8_t)(1u << (j & 7));
-        if (reverse) {
+        if (op == 1) {
             for (i = x0; i < x1; i++) row[i] ^= mask;
+        } else if (op == 2) {
+            for (i = x0; i < x1; i++) row[i] |= mask;
         } else {
             uint8_t inv = (uint8_t)~mask;
             for (i = x0; i < x1; i++) row[i] &= inv;
@@ -244,6 +247,10 @@ void oled_clear_area(int16_t x, int16_t y, uint8_t w, uint8_t h, uint8_t radius)
 void oled_reverse_area(int16_t x, int16_t y, uint8_t w, uint8_t h, uint8_t radius)
 {
     area_raw(x, (int16_t)(y + y_off), w, h, radius, 1);
+}
+void oled_fill_area(int16_t x, int16_t y, uint8_t w, uint8_t h)
+{
+    area_raw(x, (int16_t)(y + y_off), w, h, 0, 2);
 }
 
 void oled_draw_image(int16_t X, int16_t Y, uint8_t Width, uint8_t Height, const uint8_t *Image)

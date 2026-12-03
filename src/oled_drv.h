@@ -46,6 +46,7 @@ void oled_draw_image(int16_t x, int16_t y, uint8_t w, uint8_t h, const uint8_t *
 /* 圆角区域：行式快速实现（逐行收边），radius 为圆角半径（像素） */
 void oled_clear_area(int16_t x, int16_t y, uint8_t w, uint8_t h, uint8_t radius);
 void oled_reverse_area(int16_t x, int16_t y, uint8_t w, uint8_t h, uint8_t radius);
+void oled_fill_area(int16_t x, int16_t y, uint8_t w, uint8_t h);   /* 实心填充（滚动条等） */
 
 /* 文字：普通绘制（先清底再叠字模，与原驱动 ShowImage 行为一致） */
 void oled_show_char(int16_t x, int16_t y, char ch, const oled_font_t *font);

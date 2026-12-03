@@ -54,12 +54,20 @@
 #endif
 
 /* ---------- 字库/位图读取方式 ----------
- * 库本身不包含任何平台头文件。若目标平台的常量表位于独立地址空间
- * （例如 AVR 的 PROGMEM 字库，不经特殊读取会占 SRAM），由平台侧在
- * 包含任何库头文件之前定义 OLED_MEM_READ，例如 Arduino 示例里：
- *   #include <avr/pgmspace.h>
- *   #define OLED_MEM_READ(p) pgm_read_byte(p)
- * 不定义时默认普通解引用（STM32 / 主机 / 大多数平台适用）。 */
+ * 默认普通解引用（STM32 / 主机 / 大多数平台适用）。平台侧也可在包含
+ * 任何库头文件之前自行定义 OLED_MEM_READ / UI_FONT_STORAGE 覆盖。
+ *
+ * 唯一一处平台垫片（仅数据存放位置，不涉及任何外设/引脚/时钟等固件
+ * 配置）：AVR 的常量表若放 SRAM 会吃掉 2 KB 内存的大半，必须放
+ * Flash（PROGMEM）。垫片由编译器内置宏 __AVR__ 触发——因为 Arduino
+ * 构建模型下，草图里的 #define 无法抵达独立编译的库源文件（实测：
+ * arduino-cli 连 build_opt.h 也不注入库编译单元），靠外部注入在
+ * Arduino 上不可靠。定义 UI_NO_AVR_SHIM 可关闭本垫片。 */
+#if defined(__AVR__) && !defined(UI_NO_AVR_SHIM) && !defined(OLED_MEM_READ)
+#  include <avr/pgmspace.h>
+#  define OLED_MEM_READ(p)  pgm_read_byte(p)
+#  define UI_FONT_STORAGE   PROGMEM
+#endif
 
 /* ---------- 调度（后续 ui_core 使用，先在此定版） ----------
  * 节拍 20 ms：定时中断（STM32 示例）或毫秒轮询（Arduino 示例）调用 ui_tick()，
@@ -69,6 +77,17 @@
 #endif
 #ifndef UI_KEY_LONG_MS
 #define UI_KEY_LONG_MS    200               /* 长按阈值，200/20 = 10 个节拍 */
+#endif
+#ifndef UI_KEY_COUNT
+#define UI_KEY_COUNT      2                 /* 按键数量（ui_key 用） */
+#endif
+
+/* ---------- 运动器默认增益（Q12 定点，Easy_UI 实测值） ---------- */
+#ifndef UI_MOVER_KP
+#define UI_MOVER_KP       1000
+#endif
+#ifndef UI_MOVER_KD
+#define UI_MOVER_KD       60
 #endif
 
 #endif /* UI_CONFIG_H */
