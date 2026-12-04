@@ -33,9 +33,14 @@
   2. 或编译时给库的编译单元加 `-DUI_OLED_CHIP=1`
      （arduino-cli：`--build-property "compiler.c.extra_flags=-DUI_OLED_CHIP=1"`
      与对应的 cpp 标志）。
-- AVR 上字库放 Flash（PROGMEM）由 `ui_config.h` 的内置垫片按
-  `__AVR__` 自动处理，无需任何设置——否则 2 KB 字库会占掉 Uno
-  一半以上的 SRAM（实测回归示例无垫片时 RAM 占用 202% 无法链接）。
+- AVR 上字库必须放 Flash（PROGMEM），否则 2 KB 字库会占掉 Uno
+  一半以上的 SRAM（实测回归示例未启用时 RAM 占用 202% 无法
+  链接）。启用方法：打开库的 `src/ui_config.h`，按其中"字库/
+  位图读取方式"一节的说明，取消那三行注释（pgmspace 头文件 +
+  OLED_MEM_READ + UI_FONT_STORAGE）；或等效地用编译参数
+  `-include avr/pgmspace.h -DOLED_MEM_READ=pgm_read_byte
+  -DUI_FONT_STORAGE=PROGMEM` 注入（本仓库的示例已按此法在
+  arduino-cli 下编译验证）。
 - I2C 地址不是 0x3C 时，同样改 `ui_config.h` 的 `UI_OLED_ADDR`。
 
 ## 演示内容与键位

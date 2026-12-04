@@ -10,10 +10,11 @@
  * 配置：芯片选择在库的 ui_config.h（或编译参数 -D），详见 README。
  */
 
-/* 平台说明：AVR 上字库放 Flash 由库的 ui_config.h 内置垫片自动处理
- * （__AVR__ 触发）；芯片选择（本示例为 SSD1306）需在 ui_config.h 里
- * 把 UI_OLED_CHIP 改为 UI_CHIP_SSD1306，或编译时加 -DUI_OLED_CHIP=1
- * ——草图里的 #define 抵达不了独立编译的库源文件，详见 README。 */
+/* 平台说明：本示例需要两处库配置（都在库的 ui_config.h 里改，
+ * 或用编译参数；草图的 #define 抵达不了库源文件，详见 README）：
+ * 1) 芯片选择：UI_OLED_CHIP 改为 UI_CHIP_SSD1306（或 -DUI_OLED_CHIP=1）；
+ * 2) AVR 字库 Flash 存放：按 ui_config.h 里的说明取消三行注释，
+ *    否则 2 KB 字库占 SRAM，Uno 上会超内存。 */
 
 #include <Arduino.h>
 #include <Wire.h>
