@@ -36,8 +36,9 @@
 - 本库以 Arduino 库形式加入（库目录含 library.properties），
   或把本目录与库的 `src/` 一起放进草图目录。
 - 芯片选择（SSD1306）：改库 `src/ui_config.h` 的 `UI_OLED_CHIP`
-  默认值，或编译时加 `-DUI_OLED_CHIP=1`；AVR 字库 Flash 存放由
-  ui_config.h 的内置垫片自动处理（详见 arduino_uno 示例 README）。
+  默认值，或编译时加 `-DUI_OLED_CHIP=1`；AVR 字库 Flash 存放按
+  ui_config.h 的说明启用（取消三行注释，或编译参数注入），
+  详见 arduino_uno 示例 README。
 - 编译验证（arduino-cli，arduino:avr 1.8.8，Uno）：本示例
   Flash 26,918 B（83%）、RAM 1,843 B（89%，余 205 B）；
   原版 V2 为 Flash 27,726 B、RAM 1,639 B（余 409 B）——库版

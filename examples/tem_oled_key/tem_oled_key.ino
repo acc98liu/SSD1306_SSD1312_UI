@@ -23,8 +23,9 @@
  * 引脚（与原工程一致）：OLED A4/A5；KEY1=D2（键0）KEY2=D9（键1）；
  * DHT11=D3，PIR=D4，光敏=A0，LED 黄/红/蓝/绿=D5/D6/D7/D8，蜂鸣器=D10。
  * 键位：键0 单击=上，键1 单击=下，键1 长按=确认，键0 长按=返回。
- * 配置：芯片选择在库的 ui_config.h（或编译参数 -DUI_OLED_CHIP=1），
- * AVR 字库 Flash 存放由 ui_config.h 的内置垫片自动处理。
+ * 配置：芯片选择在库的 ui_config.h（或编译参数 -DUI_OLED_CHIP=1）；
+ * AVR 字库 Flash 存放按 ui_config.h 的说明启用（取消三行注释，
+ * 或用编译参数注入），详见 arduino_uno 示例 README。
  */
 
 #include <Arduino.h>
