@@ -1,5 +1,7 @@
 # SSD1306_SSD1312_UI
 
+> 📦 本工程已收录进 OLED 工程合集 [EasyUI_OLED](https://github.com/acc98liu/EasyUI_OLED/tree/main/library-ssd1306-ssd1312-ui)（STM32 原型 + Arduino 移植 + 纯 C 库一棵树）；本仓库保留原始历史。
+
 纯 C 的 SSD1306 / SSD1312 OLED 界面动画库：协议层驱动 + PD 运动器 +
 注册式页面管理器 + 控件（图标页 / 列表页 / 参数弹窗 / 选择弹窗）+ 按键扫描。
 
